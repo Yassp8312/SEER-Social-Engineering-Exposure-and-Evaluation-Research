@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "content_type": "post",
+      "platform": "twitter",
+      "platform_id": "tweet_001",
+      "text": "Just finished my cybersecurity course! 🎓 #cybersecurity #learning",
+      "published_at": "2026-07-15T14:30:00",
+      "visibility": "public",
+      "url": "https://twitter.com/demo_user/status/001"
+    },
+    {
+      "content_type": "post",
+      "platform": "twitter",
+      "platform_id": "tweet_002",
+      "text": "Working on a penetration testing project. Finding vulnerabilities is fascinating! 🔍",
+      "published_at": "2026-07-18T09:15:00",
+      "visibility": "public",
+      "url": "https://twitter.com/demo_user/status/002"
+    },
+    {
+      "content_type": "post",
+      "platform": "twitter",
+      "platform_id": "tweet_003",
+      "text": "Coffee and code ☕💻 Best combination for a productive day",
+      "published_at": "2026-07-20T08:00:00",
+      "visibility": "public",
+      "url": "https://twitter.com/demo_user/status/003"
+    }
+  ]
+}

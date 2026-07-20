@@ -1,0 +1,148 @@
+{
+  "items": [
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_001",
+      "text": "Comenzando un nuevo semestre en la universidad. ¡Mucha energía para este año!",
+      "published_at": "2026-07-01T10:30:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_001"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_002",
+      "text": "Preparándonos para el evento de ciberseguridad de la facultad. El equipo está listo.",
+      "published_at": "2026-07-04T15:45:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_002"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_003",
+      "text": "Trabajando con Python en el proyecto de ingeniería de software. 🐍",
+      "published_at": "2026-07-07T09:15:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_003"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_004",
+      "text": "Café en la biblioteca antes de la clase de algoritmos con el profesor Martínez.",
+      "published_at": "2026-07-10T08:00:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_004"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_005",
+      "text": "Fin de semana en la playa con amigos de la residencia estudiantil. 🏖️",
+      "published_at": "2026-07-12T14:20:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_005"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_006",
+      "text": "Nuevo laptop para la carrera. Gracias por el regalo de cumpleaños! 💻",
+      "published_at": "2026-07-15T16:30:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_006"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_007",
+      "text": "Revisando el horario del próximo semestre. Muchas asignaturas interesantes.",
+      "published_at": "2026-07-18T11:00:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_007"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_008",
+      "text": "Problemas con el acceso al campus virtual. ¿Alguien más tiene el mismo error?",
+      "published_at": "2026-07-20T09:45:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_008"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_009",
+      "text": "Hackathon este fin de semana en el centro de innovación. ¡Vamos a ganar!",
+      "published_at": "2026-07-22T18:00:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_009"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_010",
+      "text": "Celebrando el cumpleaños de Laura en el restaurante italiano del campus.",
+      "published_at": "2026-07-25T20:30:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_010"
+    },
+    {
+      "content_type": "biography",
+      "platform": "instagram",
+      "platform_id": "bio_001",
+      "text": "Estudiante de Ingeniería Informática | Universidad Central | Amante de la tecnología y el café ☕",
+      "published_at": "2026-06-01T00:00:00",
+      "visibility": "public",
+      "url": "https://instagram.com/seer_lab_alex"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_011",
+      "text": "Nuevo proyecto de bases de datos con MySQL. Aprendiendo mucho sobre optimización.",
+      "published_at": "2026-07-28T13:15:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_011"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_012",
+      "text": "Entrega de proyecto de redes. El profesor García está muy exigente este semestre.",
+      "published_at": "2026-07-30T17:00:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_012"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_013",
+      "text": "Viendo la nueva serie de Netflix sobre hackers. Muy recomendada 🎬",
+      "published_at": "2026-08-02T21:00:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_013"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_014",
+      "text": "Corriendo por el parque del campus. Buen ejercicio antes de estudiar. 🏃‍♂️",
+      "published_at": "2026-08-05T07:30:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_014"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "post_015",
+      "text": "Comprando libros para el semestre en la librería de la universidad.",
+      "published_at": "2026-08-08T14:45:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/post_015"
+    }
+  ]
+}

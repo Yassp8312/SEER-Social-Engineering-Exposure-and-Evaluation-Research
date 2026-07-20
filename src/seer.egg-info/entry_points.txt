@@ -1,0 +1,2 @@
+[console_scripts]
+seer = seer.cli.app:main
