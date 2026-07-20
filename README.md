@@ -144,6 +144,36 @@ seer import csv \
   --file data/fixtures/publicaciones.csv
 ```
 
+Importar desde exportación de Instagram:
+
+```bash
+seer import instagram \
+  --project 1 \
+  --account 1 \
+  --path data/material_prueba
+```
+
+Este comando importa datos desde el directorio de exportación de Instagram (archivos HTML), incluyendo:
+- Publicaciones que te gustan (liked_posts.html) - Con hashtags, menciones, owner info, URLs
+- Comentarios en publicaciones (post_comments_1.html) - Con target owner y fechas
+- Publicaciones propias (posts.html) - Con etiquetados y dispositivo
+- Información del perfil (personal_information.html) - Email, teléfono, bio
+- Archivos multimedia (directorio media/posts)
+- Seguidores (followers_1.html) - **Muy importante para análisis de influencia**
+- A quién sigues (following.html) - **Intereses y relaciones**
+- Amigos cercanos (close_friends.html) - **Relaciones fuertes**
+- Búsquedas de perfiles recientes (profile_searches.html) - **Intereses actuales**
+
+**Campos mejorados importados:**
+- Hashtags extraídos del texto
+- Menciones de usuarios (@username)
+- Información del owner (nombre y username)
+- URLs de publicaciones
+- Fechas de publicación originales
+- Niveles de visibilidad (PUBLIC, PRIVATE_EXPORT, SECURITY_PRIVATE)
+- Normalización de texto para problemas de encoding
+- Resumen detallado de importación con estadísticas
+
 ### 4. Consultar contenido
 
 ```bash
@@ -211,6 +241,7 @@ seer account update      # Actualizar cuenta
 ```bash
 seer import json         # Importar desde JSON
 seer import csv          # Importar desde CSV
+seer import instagram    # Importar desde exportación de Instagram
 seer import folder       # Importar imágenes desde carpeta (no implementado en v1)
 ```
 

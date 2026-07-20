@@ -140,7 +140,25 @@ class ContentItem(Base):
     published_at: Mapped[datetime] = mapped_column(DateTime, nullable=True)
     collected_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     visibility: Mapped[str] = mapped_column(String(50), default="public")
+    visibility_level: Mapped[str] = mapped_column(String(50), default="PUBLIC")  # PUBLIC, FOLLOWERS_ONLY, PRIVATE_EXPORT, SECURITY_PRIVATE
     url: Mapped[str] = mapped_column(Text, nullable=True)
+    
+    # Enhanced fields for better analysis
+    hashtags: Mapped[str] = mapped_column(Text, nullable=True)  # JSON array of hashtags
+    external_urls: Mapped[str] = mapped_column(Text, nullable=True)  # JSON array of external URLs
+    owner_name: Mapped[str] = mapped_column(String(255), nullable=True)
+    owner_username: Mapped[str] = mapped_column(String(255), nullable=True)
+    location: Mapped[str] = mapped_column(String(255), nullable=True)
+    mentioned_users: Mapped[str] = mapped_column(Text, nullable=True)  # JSON array of mentioned usernames
+    tagged_users: Mapped[str] = mapped_column(Text, nullable=True)  # JSON array of tagged usernames
+    media_file_path: Mapped[str] = mapped_column(String(500), nullable=True)
+    is_own_post: Mapped[bool] = mapped_column(Boolean, default=False)
+    is_archived: Mapped[bool] = mapped_column(Boolean, default=False)
+    source_file: Mapped[str] = mapped_column(String(255), nullable=True)  # Original HTML file name
+    
+    # For comments
+    target_post_url: Mapped[str] = mapped_column(Text, nullable=True)
+    target_owner: Mapped[str] = mapped_column(String(255), nullable=True)
     
     # Relationships
     account: Mapped["SourceAccount"] = relationship("SourceAccount", back_populates="content_items")
