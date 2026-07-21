@@ -10,6 +10,7 @@ from seer.infrastructure.database.models import SourceAccount
 from seer.infrastructure.importers.json_importer import JsonImporter
 from seer.infrastructure.importers.csv_importer import CsvImporter
 from seer.infrastructure.importers.instagram_export_importer import InstagramExportImporter
+from seer.infrastructure.importers.facebook_export_importer import FacebookExportImporter
 
 app = typer.Typer(help="Data import commands")
 console = Console()
@@ -143,3 +144,46 @@ def import_instagram(
     console.print(f"Items imported: [cyan]{result['items_imported']}[/cyan]")
     console.print(f"Errors: [cyan]{result['errors']}[/cyan]")
     console.print(f"Collection run ID: [cyan]{result['collection_run_id']}[/cyan]")
+
+
+@app.command("facebook")
+def import_facebook(
+    project_id: int = typer.Option(..., "--project", "-p", help="Project ID"),
+    account_id: int = typer.Option(..., "--account", "-a", help="Account ID"),
+    path: str = typer.Option(..., "--path", help="Facebook export directory path"),
+) -> None:
+    """Import data from Facebook export directory."""
+    session = next(get_db_session())
+    
+    # Verify account exists
+    account = session.query(SourceAccount).filter(SourceAccount.id == account_id).first()
+    if not account:
+        console.print(f"[red]Account with ID {account_id} not found.[/red]")
+        raise typer.Exit(1)
+    
+    if account.project_id != project_id:
+        console.print(f"[red]Account {account_id} does not belong to project {project_id}.[/red]")
+        raise typer.Exit(1)
+    
+    export_path = Path(path)
+    if not export_path.exists() or not export_path.is_dir():
+        console.print(f"[red]Facebook export directory not found: {path}[/red]")
+        raise typer.Exit(1)
+    
+    console.print(f"[bold blue]Importing from Facebook export: {path}[/bold blue]")
+    
+    importer = FacebookExportImporter(session, project_id, account_id)
+    result = importer.import_from_directory(export_path)
+    
+    console.print(f"[bold green]Import completed![/bold green]")
+    console.print(f"Items imported: [cyan]{result['items_imported']}[/cyan]")
+    console.print(f"Errors: [cyan]{result['errors']}[/cyan]")
+    console.print(f"Collection run ID: [cyan]{result['collection_run_id']}[/cyan]")
+    
+    # Print detailed summary
+    console.print("\n[bold]=== Facebook Import Summary ===[/bold]")
+    for content_type, stats in result['import_summary'].items():
+        if stats['new'] > 0 or stats['errors'] > 0:
+            console.print(f"{content_type}:")
+            console.print(f"  New: [cyan]{stats['new']}[/cyan]")
+            console.print(f"  Errors: [cyan]{stats['errors']}[/cyan]")

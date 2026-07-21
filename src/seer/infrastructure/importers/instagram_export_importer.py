@@ -1004,12 +1004,18 @@ class InstagramExportImporter:
                     # Parse device information from user agent
                     device_info = self._parse_device_info(user_agent)
                     
-                    # Create login activity text
+                    # Create login activity text with more detailed device info
                     login_text = f"Login from {device_info['device_type']}"
                     if device_info['device_name']:
-                        login_text += f" - {device_info['device_name']}"
+                        login_text += f" ({device_info['device_name']})"
+                    if device_info['os']:
+                        login_text += f" - OS: {device_info['os']}"
                     if ip_address:
                         login_text += f" - IP: {ip_address}"
+                    
+                    # Include full user agent in text for reference
+                    if user_agent:
+                        login_text += f" - UA: {user_agent[:150]}"
                     
                     content_item = ContentItem(
                         account_id=self.account_id,
@@ -1052,17 +1058,33 @@ class InstagramExportImporter:
         # Detect device type
         if "android" in user_agent_lower:
             device_info["device_type"] = "Android"
-            # Try to extract device name
+            # Try to extract device name and OS version
             if ";" in user_agent:
                 parts = user_agent.split(";")
                 for part in parts:
-                    if "Android" in part:
+                    part_lower = part.lower().strip()
+                    if "android" in part_lower:
+                        # Extract Android version
                         device_info["os"] = part.strip()
-                    elif len(part.strip()) > 3 and len(part.strip()) < 30:
-                        device_info["device_name"] = part.strip()
+                    # Look for device model (usually between semicolons, not containing common words)
+                    # Common Android device patterns: SM- (Samsung), Redmi (Xiaomi), Pixel (Google), TECNO, etc.
+                    elif (len(part.strip()) > 3 and len(part.strip()) < 50 and 
+                          not any(word in part_lower for word in ["android", "linux", "mobile", "wv", "build", "chrome", "safari", "webkit", "instagram", "barcelona", "dpi", "pt_", "en_", "es_", "320", "720", "1080", "1440", "mt6", "mt8"])):
+                        # Check if it looks like a device model (contains letters and numbers, or known brand prefixes)
+                        part_stripped = part.strip()
+                        if (any(char.isdigit() for char in part_stripped) or 
+                            any(prefix in part_lower for prefix in ["sm-", "redmi", "pixel", "moto", "oneplus", "huawei", "honor", "oppo", "vivo", "realme", "tecno", "infinix", "itel", "samsung"])):
+                            device_info["device_name"] = part_stripped
+                            # If we found a device name, break to avoid overwriting with less specific info
+                            break
         elif "iphone" in user_agent_lower or "ipad" in user_agent_lower or "ios" in user_agent_lower:
             device_info["device_type"] = "iOS"
             device_info["os"] = "iOS"
+            # Try to extract iOS device model
+            if "iphone" in user_agent_lower:
+                device_info["device_name"] = "iPhone"
+            elif "ipad" in user_agent_lower:
+                device_info["device_name"] = "iPad"
         elif "windows" in user_agent_lower:
             device_info["device_type"] = "Windows"
             device_info["os"] = "Windows"

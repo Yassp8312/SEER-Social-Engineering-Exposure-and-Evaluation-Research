@@ -159,7 +159,7 @@ Este comando importa datos desde el directorio de exportación de Instagram (arc
 - Publicaciones propias (posts.html) - Con etiquetados y dispositivo
 - Información del perfil (personal_information.html) - Email, teléfono, bio
 - Contactos sincronizados (synced_contacts.html) - **Red de contactos del usuario**
-- Actividad de login (login_activity.html) - **Información de dispositivos y ubicaciones**
+- Actividad de login (login_activity.html) - **Información de dispositivos, SO, IPs y ubicaciones**
 - Archivos multimedia (directorio media/posts)
 - Seguidores (followers_1.html) - **Muy importante para análisis de influencia**
 - A quién sigues (following.html) - **Intereses y relaciones**
@@ -175,8 +175,38 @@ Este comando importa datos desde el directorio de exportación de Instagram (arc
 - Niveles de visibilidad (PUBLIC, PRIVATE_EXPORT, SECURITY_PRIVATE)
 - Normalización de texto para problemas de encoding
 - Resumen detallado de importación con estadísticas
-- Información de dispositivos (tipo de dispositivo, SO, nombre del modelo)
+- Información de dispositivos (tipo de dispositivo, modelo, versión del SO, IPs)
 - Red de contactos (nombre, teléfono, información de contacto)
+
+Importar desde exportación de Facebook:
+
+```bash
+seer import facebook \
+  --project 1 \
+  --account 1 \
+  --path Facebook
+```
+
+Este comando importa datos desde el directorio de exportación de Facebook (archivos HTML), incluyendo:
+- Amigos (connections/friends/your_friends.html) - **Red de contactos de Facebook**
+- A quién sigues (connections/followers/who_you've_followed.html) - **Intereses y relaciones**
+- Actividad de login (security_and_login_information/where_you're_logged_in.html) - **Información de dispositivos, IPs y ubicaciones**
+- Publicaciones propias (your_facebook_activity/posts/your_posts__check_ins__photos_and_videos_1.html)
+- Comentarios (your_facebook_activity/comments_and_reactions/comments.html)
+- Likes y reacciones (your_facebook_activity/comments_and_reactions/likes_and_reactions.html) - **Con autor y tipo de reacción**
+- Información del perfil (personal_information/profile_information/profile_information.html)
+
+**Campos mejorados importados:**
+- Información de dispositivos (tipo de dispositivo, nombre, OS)
+- IPs y ubicaciones de login
+- Tipo de reacción (Me gusta, Me encanta, etc.)
+- Autor de publicaciones y reacciones
+- URLs de publicaciones
+- Fechas de publicación originales
+- Niveles de visibilidad (PUBLIC, PRIVATE_EXPORT, SECURITY_PRIVATE, PUBLIC_POST, PUBLIC_COMMENT, PUBLIC_INTERACTION)
+- Resumen detallado de importación con estadísticas por tipo de contenido
+- Collection Run ID para rastrear sesiones de importación
+- Evidence Items para cada contenido importado
 
 ### 4. Consultar contenido
 
@@ -206,24 +236,32 @@ seer content list --account 1 --plain
 
 **Ejemplos de exploración de datos:**
 
-**Opción recomendada: Usar el script de verificación**
+**Filtrar por tipo de contenido (recomendado):**
 ```bash
-python check_import.py
+seer content list --account 1 --type post
+seer content list --account 1 --type contact
+seer content list --account 1 --type login_activity
+seer content list --account 1 --type comment
+seer content list --account 1 --type follower
+seer content list --account 1 --type following
 ```
 
-Este script muestra estadísticas completas y ejemplos de todos los datos importados sin problemas de encoding.
-
-**Opción 2: Usar formato plano**
-```powershell
-seer content list --account 1 --plain
+**Ver todo el contenido:**
+```bash
+seer content list --account 1
 ```
 
-**Opción 3: Ver detalles específicos**
+**Ver detalles específicos:**
 ```bash
 seer content show --id 1
 ```
 
-**Nota:** Debido a problemas de encoding en Windows con caracteres Unicode, se recomienda usar el script `check_import.py` para explorar los datos importados.
+**Opción alternativa: Usar el script de verificación**
+```bash
+python check_import.py
+```
+
+Este script muestra estadísticas completas y ejemplos de todos los datos importados.
 
 ### 5. Construir perfil
 
@@ -275,6 +313,7 @@ seer account update      # Actualizar cuenta
 seer import json         # Importar desde JSON
 seer import csv          # Importar desde CSV
 seer import instagram    # Importar desde exportación de Instagram
+seer import facebook     # Importar desde exportación de Facebook
 seer import folder       # Importar imágenes desde carpeta (no implementado en v1)
 ```
 
