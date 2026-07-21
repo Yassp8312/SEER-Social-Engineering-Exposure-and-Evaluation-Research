@@ -47,6 +47,18 @@ data/personal/
 data/test/
 Facebook/
 
+# Large files and archives
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Export data files
+*.html
+*.json
+*.csv
+
 # OS
 .DS_Store
 Thumbs.db
