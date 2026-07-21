@@ -17,6 +17,72 @@ lib64/
 parts/
 sdist/
 var/
+*.egg-info/
+*.egg
+*.DS_Store
+Thumbs.db
+.env
+.env/*
+secrets/
+*.db
+*.db-shm
+*.db-wal
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+*.html
+*.json
+*.csv
+
+# Personal test data (DO NOT COMMIT)
+data/material_prueba/
+data/personal/
+data/test/
+Facebook/
+
+# Large files and archives
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Export data files
+*.html
+*.json
+*.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables and configs
+.env*
+settings.json
+settings.local.json
+
+# GitHub Actions
+.workflows/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
 wheels/
 *.egg-info/
 .installed.cfg
