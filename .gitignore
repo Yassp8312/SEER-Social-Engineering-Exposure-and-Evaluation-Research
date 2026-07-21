@@ -1,0 +1,51 @@
+# SEER - Sistema de Evaluación de Exposición y Riesgo ante la Ingeniería Social
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# SEER workspace and data
+.seer/
+*.db
+*.db-shm
+*.db-wal
+
+# Personal test data (DO NOT COMMIT)
+data/material_prueba/
+data/personal/
+data/test/
+
+# OS
+.DS_Store
+Thumbs.db

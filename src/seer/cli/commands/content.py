@@ -17,6 +17,7 @@ console = Console()
 @app.command("list")
 def list_content(
     account_id: int = typer.Option(..., "--account", "-a", help="Account ID"),
+    content_type: Optional[str] = typer.Option(None, "--type", "-t", help="Filter by content type (post, comment, contact, login_activity, etc.)"),
     plain: bool = typer.Option(False, "--plain", help="Plain text output"),
     json_output: bool = typer.Option(False, "--json", help="JSON output"),
 ) -> None:
@@ -29,9 +30,12 @@ def list_content(
         console.print(f"[red]Account with ID {account_id} not found.[/red]")
         raise typer.Exit(1)
     
-    content_items = session.query(ContentItem).filter(
-        ContentItem.account_id == account_id
-    ).order_by(ContentItem.published_at.desc()).all()
+    # Build query with optional content type filter
+    query = session.query(ContentItem).filter(ContentItem.account_id == account_id)
+    if content_type:
+        query = query.filter(ContentItem.content_type == content_type)
+    
+    content_items = query.order_by(ContentItem.published_at.desc()).all()
     
     if not content_items:
         console.print("[yellow]No content items found.[/yellow]")
@@ -48,7 +52,7 @@ def list_content(
                 "published_at": item.published_at.isoformat() if item.published_at else None,
                 "url": item.url,
             })
-        console.print(json.dumps(output, indent=2))
+        console.print(json.dumps(output, indent=2, ensure_ascii=False))
         return
     
     if plain:

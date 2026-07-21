@@ -158,6 +158,8 @@ Este comando importa datos desde el directorio de exportación de Instagram (arc
 - Comentarios en publicaciones (post_comments_1.html) - Con target owner y fechas
 - Publicaciones propias (posts.html) - Con etiquetados y dispositivo
 - Información del perfil (personal_information.html) - Email, teléfono, bio
+- Contactos sincronizados (synced_contacts.html) - **Red de contactos del usuario**
+- Actividad de login (login_activity.html) - **Información de dispositivos y ubicaciones**
 - Archivos multimedia (directorio media/posts)
 - Seguidores (followers_1.html) - **Muy importante para análisis de influencia**
 - A quién sigues (following.html) - **Intereses y relaciones**
@@ -173,11 +175,21 @@ Este comando importa datos desde el directorio de exportación de Instagram (arc
 - Niveles de visibilidad (PUBLIC, PRIVATE_EXPORT, SECURITY_PRIVATE)
 - Normalización de texto para problemas de encoding
 - Resumen detallado de importación con estadísticas
+- Información de dispositivos (tipo de dispositivo, SO, nombre del modelo)
+- Red de contactos (nombre, teléfono, información de contacto)
 
 ### 4. Consultar contenido
 
+Listar todo el contenido de una cuenta:
+
 ```bash
 seer content list --account 1
+```
+
+Ver detalles de un contenido específico:
+
+```bash
+seer content show --id 1
 ```
 
 Con salida en JSON:
@@ -191,6 +203,27 @@ Con salida en texto plano:
 ```bash
 seer content list --account 1 --plain
 ```
+
+**Ejemplos de exploración de datos:**
+
+**Opción recomendada: Usar el script de verificación**
+```bash
+python check_import.py
+```
+
+Este script muestra estadísticas completas y ejemplos de todos los datos importados sin problemas de encoding.
+
+**Opción 2: Usar formato plano**
+```powershell
+seer content list --account 1 --plain
+```
+
+**Opción 3: Ver detalles específicos**
+```bash
+seer content show --id 1
+```
+
+**Nota:** Debido a problemas de encoding en Windows con caracteres Unicode, se recomienda usar el script `check_import.py` para explorar los datos importados.
 
 ### 5. Construir perfil
 

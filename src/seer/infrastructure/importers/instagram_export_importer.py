@@ -87,6 +87,8 @@ class InstagramExportImporter:
             "profile_searches": {"processed": 0, "new": 0, "duplicates": 0, "errors": 0},
             "profile_info": {"processed": 0, "new": 0, "duplicates": 0, "errors": 0},
             "own_posts": {"processed": 0, "new": 0, "duplicates": 0, "errors": 0},
+            "contacts": {"processed": 0, "new": 0, "duplicates": 0, "errors": 0},
+            "login_activity": {"processed": 0, "new": 0, "duplicates": 0, "errors": 0},
         }
         
         try:
@@ -168,6 +170,24 @@ class InstagramExportImporter:
                 result = self._import_own_posts(own_posts_file, collection_run.id)
                 import_summary["own_posts"]["new"] = result["items_imported"]
                 import_summary["own_posts"]["errors"] = result["errors"]
+                items_imported += result["items_imported"]
+                errors += result["errors"]
+            
+            # Import contacts (NEW - network analysis)
+            contacts_file = directory / "connections" / "contacts" / "synced_contacts.html"
+            if contacts_file.exists():
+                result = self._import_contacts(contacts_file, collection_run.id)
+                import_summary["contacts"]["new"] = result["items_imported"]
+                import_summary["contacts"]["errors"] = result["errors"]
+                items_imported += result["items_imported"]
+                errors += result["errors"]
+            
+            # Import login activity (NEW - device information)
+            login_activity_file = directory / "security_and_login_information" / "login_and_profile_creation" / "login_activity.html"
+            if login_activity_file.exists():
+                result = self._import_login_activity(login_activity_file, collection_run.id)
+                import_summary["login_activity"]["new"] = result["items_imported"]
+                import_summary["login_activity"]["errors"] = result["errors"]
                 items_imported += result["items_imported"]
                 errors += result["errors"]
             
@@ -829,6 +849,231 @@ class InstagramExportImporter:
             print(f"Error importing profile information: {e}")
         
         return {"items_imported": items_imported, "errors": errors}
+    
+    def _import_contacts(self, file_path: Path, collection_run_id: int) -> Dict[str, Any]:
+        """Import synced contacts from Instagram HTML file."""
+        items_imported = 0
+        errors = 0
+        
+        try:
+            with open(file_path, "r", encoding="utf-8") as f:
+                html_content = f.read()
+            
+            soup = BeautifulSoup(html_content, 'html.parser')
+            
+            # Find all contact entries (div with class _a6-g)
+            contact_entries = soup.find_all('div', class_='_a6-g')
+            
+            for entry in contact_entries:
+                try:
+                    # Extract contact information
+                    all_cells = entry.find_all('td', class_='_a6_q')
+                    first_name = None
+                    last_name = None
+                    contact_info = None
+                    
+                    for cell in all_cells:
+                        cell_text = cell.get_text(strip=True)
+                        if 'First Name' in cell_text:
+                            contact_div = cell.find('div')
+                            if contact_div:
+                                nested_divs = contact_div.find_all('div')
+                                if nested_divs:
+                                    first_name = nested_divs[0].get_text(strip=True)
+                                else:
+                                    first_name = contact_div.get_text(strip=True)
+                                    if 'First Name' in first_name:
+                                        first_name = first_name.replace('First Name', '').strip()
+                        elif 'Last Name' in cell_text:
+                            contact_div = cell.find('div')
+                            if contact_div:
+                                nested_divs = contact_div.find_all('div')
+                                if nested_divs:
+                                    last_name = nested_divs[0].get_text(strip=True)
+                                else:
+                                    last_name = contact_div.get_text(strip=True)
+                                    if 'Last Name' in last_name:
+                                        last_name = last_name.replace('Last Name', '').strip()
+                        elif 'Contact Information' in cell_text:
+                            contact_div = cell.find('div')
+                            if contact_div:
+                                nested_divs = contact_div.find_all('div')
+                                if nested_divs:
+                                    contact_info = nested_divs[0].get_text(strip=True)
+                                else:
+                                    contact_info = contact_div.get_text(strip=True)
+                                    if 'Contact Information' in contact_info:
+                                        contact_info = contact_info.replace('Contact Information', '').strip()
+                    
+                    if not first_name and not contact_info:
+                        continue
+                    
+                    # Create contact text
+                    contact_text = f"Contact: {first_name or ''} {last_name or ''}".strip()
+                    if contact_info:
+                        contact_text += f" - {contact_info}"
+                    
+                    content_item = ContentItem(
+                        account_id=self.account_id,
+                        collection_run_id=collection_run_id,
+                        content_type="contact",
+                        platform_id=contact_info or first_name,
+                        text=contact_text,
+                        url=None,
+                        published_at=datetime.utcnow(),
+                        collected_at=datetime.utcnow(),
+                        visibility="public",
+                        visibility_level="PRIVATE_EXPORT",  # Contacts are private data
+                        source_file=file_path.name,
+                        is_own_post=False,
+                    )
+                    
+                    if self._add_content_item(content_item, "contact"):
+                        items_imported += 1
+                        
+                except Exception as e:
+                    errors += 1
+                    print(f"Error importing contact: {e}")
+        
+        except Exception as e:
+            errors += 1
+            print(f"Error reading contacts file: {e}")
+        
+        return {"items_imported": items_imported, "errors": errors}
+    
+    def _import_login_activity(self, file_path: Path, collection_run_id: int) -> Dict[str, Any]:
+        """Import login activity with device information from Instagram HTML file."""
+        items_imported = 0
+        errors = 0
+        
+        try:
+            with open(file_path, "r", encoding="utf-8") as f:
+                html_content = f.read()
+            
+            soup = BeautifulSoup(html_content, 'html.parser')
+            
+            # Find all login entries (div with class _a6-g)
+            login_entries = soup.find_all('div', class_='_a6-g')
+            
+            for entry in login_entries:
+                try:
+                    # Extract login information
+                    all_cells = entry.find_all('td', class_='_a6_q')
+                    user_agent = None
+                    ip_address = None
+                    login_time = None
+                    
+                    for cell in all_cells:
+                        cell_text = cell.get_text(strip=True)
+                        if 'Agente de usuario' in cell_text or 'User Agent' in cell_text:
+                            contact_div = cell.find('div')
+                            if contact_div:
+                                nested_divs = contact_div.find_all('div')
+                                if nested_divs:
+                                    user_agent = nested_divs[0].get_text(strip=True)
+                                else:
+                                    user_agent = contact_div.get_text(strip=True)
+                                    if 'Agente de usuario' in user_agent:
+                                        user_agent = user_agent.replace('Agente de usuario', '').strip()
+                                    elif 'User Agent' in user_agent:
+                                        user_agent = user_agent.replace('User Agent', '').strip()
+                        elif 'Dirección IP' in cell_text or 'IP Address' in cell_text:
+                            contact_div = cell.find('div')
+                            if contact_div:
+                                nested_divs = contact_div.find_all('div')
+                                if nested_divs:
+                                    ip_address = nested_divs[0].get_text(strip=True)
+                                else:
+                                    ip_address = contact_div.get_text(strip=True)
+                                    if 'Dirección IP' in ip_address:
+                                        ip_address = ip_address.replace('Dirección IP', '').strip()
+                                    elif 'IP Address' in ip_address:
+                                        ip_address = ip_address.replace('IP Address', '').strip()
+                    
+                    # Extract time from the time cell
+                    time_cell = entry.find('td', class_='_a6_q', string=lambda text: text and ('Fecha y hora' in text or 'Date and time' in text))
+                    if time_cell:
+                        time_value_cell = time_cell.find_next_sibling('td')
+                        if time_value_cell:
+                            time_text = time_value_cell.get_text(strip=True)
+                            login_time = self._parse_instagram_date(time_text)
+                    
+                    if not user_agent:
+                        continue
+                    
+                    # Parse device information from user agent
+                    device_info = self._parse_device_info(user_agent)
+                    
+                    # Create login activity text
+                    login_text = f"Login from {device_info['device_type']}"
+                    if device_info['device_name']:
+                        login_text += f" - {device_info['device_name']}"
+                    if ip_address:
+                        login_text += f" - IP: {ip_address}"
+                    
+                    content_item = ContentItem(
+                        account_id=self.account_id,
+                        collection_run_id=collection_run_id,
+                        content_type="login_activity",
+                        platform_id=ip_address or user_agent[:50],
+                        text=login_text,
+                        url=None,
+                        published_at=login_time,
+                        collected_at=datetime.utcnow(),
+                        visibility="public",
+                        visibility_level="SECURITY_PRIVATE",  # Login activity is very sensitive
+                        source_file=file_path.name,
+                        is_own_post=False,
+                    )
+                    
+                    if self._add_content_item(content_item, "login_activity"):
+                        items_imported += 1
+                        
+                except Exception as e:
+                    errors += 1
+                    print(f"Error importing login activity: {e}")
+        
+        except Exception as e:
+            errors += 1
+            print(f"Error reading login activity file: {e}")
+        
+        return {"items_imported": items_imported, "errors": errors}
+    
+    def _parse_device_info(self, user_agent: str) -> Dict[str, str]:
+        """Parse device information from user agent string."""
+        device_info = {
+            "device_type": "Unknown",
+            "device_name": None,
+            "os": None,
+        }
+        
+        user_agent_lower = user_agent.lower()
+        
+        # Detect device type
+        if "android" in user_agent_lower:
+            device_info["device_type"] = "Android"
+            # Try to extract device name
+            if ";" in user_agent:
+                parts = user_agent.split(";")
+                for part in parts:
+                    if "Android" in part:
+                        device_info["os"] = part.strip()
+                    elif len(part.strip()) > 3 and len(part.strip()) < 30:
+                        device_info["device_name"] = part.strip()
+        elif "iphone" in user_agent_lower or "ipad" in user_agent_lower or "ios" in user_agent_lower:
+            device_info["device_type"] = "iOS"
+            device_info["os"] = "iOS"
+        elif "windows" in user_agent_lower:
+            device_info["device_type"] = "Windows"
+            device_info["os"] = "Windows"
+        elif "mac" in user_agent_lower:
+            device_info["device_type"] = "Mac"
+            device_info["os"] = "macOS"
+        elif "linux" in user_agent_lower:
+            device_info["device_type"] = "Linux"
+            device_info["os"] = "Linux"
+        
+        return device_info
     
     def _import_own_posts(self, file_path: Path, collection_run_id: int) -> Dict[str, Any]:
         """Import own posts from Instagram HTML file."""
