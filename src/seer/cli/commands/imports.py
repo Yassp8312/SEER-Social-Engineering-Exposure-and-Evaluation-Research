@@ -12,17 +12,23 @@ from seer.infrastructure.importers.csv_importer import CsvImporter
 from seer.infrastructure.importers.instagram_export_importer import InstagramExportImporter
 from seer.infrastructure.importers.facebook_export_importer import FacebookExportImporter
 
-app = typer.Typer(help="Data import commands")
+app = typer.Typer(help="Importación de datos - Importar desde JSON, CSV, Instagram y Facebook")
 console = Console()
 
 
 @app.command("json")
 def import_json(
-    project_id: int = typer.Option(..., "--project", "-p", help="Project ID"),
-    account_id: int = typer.Option(..., "--account", "-a", help="Account ID"),
-    file: str = typer.Option(..., "--file", "-f", help="JSON file path"),
+    project_id: int = typer.Option(..., "--project", "-p", help="ID del proyecto"),
+    account_id: int = typer.Option(..., "--account", "-a", help="ID de la cuenta"),
+    file: str = typer.Option(..., "--file", "-f", help="Ruta del archivo JSON"),
 ) -> None:
-    """Import data from a JSON file."""
+    """Importar datos desde un archivo JSON.
+    
+    El archivo JSON debe tener el formato especificado en la documentación.
+    
+    Ejemplo:
+        seer import json --project 1 --account 1 --file datos.json
+    """
     session = next(get_db_session())
     
     # Verify account exists
@@ -53,11 +59,17 @@ def import_json(
 
 @app.command("csv")
 def import_csv(
-    project_id: int = typer.Option(..., "--project", "-p", help="Project ID"),
-    account_id: int = typer.Option(..., "--account", "-a", help="Account ID"),
-    file: str = typer.Option(..., "--file", "-f", help="CSV file path"),
+    project_id: int = typer.Option(..., "--project", "-p", help="ID del proyecto"),
+    account_id: int = typer.Option(..., "--account", "-a", help="ID de la cuenta"),
+    file: str = typer.Option(..., "--file", "-f", help="Ruta del archivo CSV"),
 ) -> None:
-    """Import data from a CSV file."""
+    """Importar datos desde un archivo CSV.
+    
+    El archivo CSV debe tener las columnas: content_type, platform, platform_id, text, published_at, visibility, url
+    
+    Ejemplo:
+        seer import csv --project 1 --account 1 --file datos.csv
+    """
     session = next(get_db_session())
     
     # Verify account exists
@@ -88,11 +100,18 @@ def import_csv(
 
 @app.command("folder")
 def import_folder(
-    project_id: int = typer.Option(..., "--project", "-p", help="Project ID"),
-    account_id: int = typer.Option(..., "--account", "-a", help="Account ID"),
-    path: str = typer.Option(..., "--path", help="Folder path"),
+    project_id: int = typer.Option(..., "--project", "-p", help="ID del proyecto"),
+    account_id: int = typer.Option(..., "--account", "-a", help="ID de la cuenta"),
+    path: str = typer.Option(..., "--path", help="Ruta de la carpeta"),
 ) -> None:
-    """Import images from a folder."""
+    """Importar imágenes desde una carpeta.
+    
+    ⚠️  Esta función no está implementada en la Versión 1.
+    Se agregará en una versión futura.
+    
+    Ejemplo:
+        seer import folder --project 1 --account 1 --path ./imagenes
+    """
     session = next(get_db_session())
     
     # Verify account exists
@@ -113,11 +132,18 @@ def import_folder(
 
 @app.command("instagram")
 def import_instagram(
-    project_id: int = typer.Option(..., "--project", "-p", help="Project ID"),
-    account_id: int = typer.Option(..., "--account", "-a", help="Account ID"),
-    path: str = typer.Option(..., "--path", help="Instagram export directory path"),
+    project_id: int = typer.Option(..., "--project", "-p", help="ID del proyecto"),
+    account_id: int = typer.Option(..., "--account", "-a", help="ID de la cuenta"),
+    path: str = typer.Option(..., "--path", help="Ruta del directorio de exportación de Instagram"),
 ) -> None:
-    """Import data from Instagram export directory."""
+    """Importar datos desde el directorio de exportación de Instagram.
+    
+    Importa posts, likes, comentarios, seguidores, contactos, actividad de login y más.
+    Requiere el directorio de exportación oficial de Instagram.
+    
+    Ejemplo:
+        seer import instagram --project 1 --account 1 --path "Instagram Export"
+    """
     session = next(get_db_session())
     
     # Verify account exists
@@ -148,11 +174,18 @@ def import_instagram(
 
 @app.command("facebook")
 def import_facebook(
-    project_id: int = typer.Option(..., "--project", "-p", help="Project ID"),
-    account_id: int = typer.Option(..., "--account", "-a", help="Account ID"),
-    path: str = typer.Option(..., "--path", help="Facebook export directory path"),
+    project_id: int = typer.Option(..., "--project", "-p", help="ID del proyecto"),
+    account_id: int = typer.Option(..., "--account", "-a", help="ID de la cuenta"),
+    path: str = typer.Option(..., "--path", help="Ruta del directorio de exportación de Facebook"),
 ) -> None:
-    """Import data from Facebook export directory."""
+    """Importar datos desde el directorio de exportación de Facebook.
+    
+    Importa amigos, posts, comentarios, likes, actividad de login y más.
+    Requiere el directorio de exportación oficial de Facebook.
+    
+    Ejemplo:
+        seer import facebook --project 1 --account 1 --path "Facebook Export"
+    """
     session = next(get_db_session())
     
     # Verify account exists

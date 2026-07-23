@@ -7,7 +7,7 @@ import typer
 from rich.console import Console
 
 from seer import __version__
-from seer.cli.commands import project, account, imports, content, profile
+from seer.cli.commands import project, account, imports, content, profile, evidence
 
 app = typer.Typer(
     name="seer",
@@ -22,6 +22,7 @@ app.add_typer(account.app, name="account", help="Account management commands")
 app.add_typer(imports.app, name="import", help="Data import commands")
 app.add_typer(content.app, name="content", help="Content management commands")
 app.add_typer(profile.app, name="profile", help="Profile management commands")
+app.add_typer(evidence.app, name="evidence", help="Evidence management commands")
 
 
 def version_callback(value: bool) -> None:

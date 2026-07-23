@@ -11,17 +11,21 @@ from sqlalchemy.orm import Session
 from seer.cli.common import get_db_session
 from seer.infrastructure.database.models import Project
 
-app = typer.Typer(help="Project management commands")
+app = typer.Typer(help="Gestión de proyectos - Crear, listar, actualizar, archivar y eliminar proyectos de investigación")
 console = Console()
 
 
 @app.command("create")
 def create_project(
-    name: str = typer.Option(..., "--name", "-n", help="Project name"),
-    responsible: str = typer.Option(..., "--responsible", "-r", help="Responsible person/team"),
-    retention_days: int = typer.Option(90, "--retention-days", help="Retention period in days"),
+    name: str = typer.Option(..., "--name", "-n", help="Nombre del proyecto (ej: 'Laboratorio Ingeniería Social 2026')"),
+    responsible: str = typer.Option(..., "--responsible", "-r", help="Persona o equipo responsable (ej: 'Equipo de investigación')"),
+    retention_days: int = typer.Option(90, "--retention-days", help="Período de retención en días (default: 90)"),
 ) -> None:
-    """Create a new project."""
+    """Crear un nuevo proyecto de investigación.
+    
+    Ejemplo:
+        seer project create --name "Laboratorio 2026" --responsible "Equipo de investigación" --retention-days 90
+    """
     session: Session = next(get_db_session())
     
     project = Project(
@@ -44,9 +48,16 @@ def create_project(
 
 @app.command("list")
 def list_projects(
-    archived: bool = typer.Option(False, "--archived", help="Include archived projects"),
+    archived: bool = typer.Option(False, "--archived", help="Incluir proyectos archivados"),
 ) -> None:
-    """List all projects."""
+    """Listar todos los proyectos.
+    
+    Muestra una tabla con todos los proyectos activos (o archivados si se especifica --archived).
+    
+    Ejemplo:
+        seer project list
+        seer project list --archived
+    """
     session: Session = next(get_db_session())
     
     query = session.query(Project)
@@ -83,9 +94,15 @@ def list_projects(
 
 @app.command("show")
 def show_project(
-    project_id: int = typer.Option(..., "--id", help="Project ID"),
+    project_id: int = typer.Option(..., "--id", help="ID del proyecto"),
 ) -> None:
-    """Show project details."""
+    """Mostrar detalles de un proyecto específico.
+    
+    Muestra información completa del proyecto incluyendo cuentas, collection runs y estado.
+    
+    Ejemplo:
+        seer project show --id 1
+    """
     session: Session = next(get_db_session())
     
     project = session.query(Project).filter(Project.id == project_id).first()
@@ -107,12 +124,18 @@ def show_project(
 
 @app.command("update")
 def update_project(
-    project_id: int = typer.Option(..., "--id", help="Project ID"),
-    name: Optional[str] = typer.Option(None, "--name", help="New project name"),
-    responsible: Optional[str] = typer.Option(None, "--responsible", help="New responsible person"),
-    retention_days: Optional[int] = typer.Option(None, "--retention-days", help="New retention period"),
+    project_id: int = typer.Option(..., "--id", help="ID del proyecto a actualizar"),
+    name: Optional[str] = typer.Option(None, "--name", help="Nuevo nombre del proyecto"),
+    responsible: Optional[str] = typer.Option(None, "--responsible", help="Nueva persona responsable"),
+    retention_days: Optional[int] = typer.Option(None, "--retention-days", help="Nuevo período de retención en días"),
 ) -> None:
-    """Update project details."""
+    """Actualizar detalles de un proyecto.
+    
+    Permite modificar el nombre, responsable o período de retención de un proyecto existente.
+    
+    Ejemplo:
+        seer project update --id 1 --name "Laboratorio 2026 Actualizado"
+    """
     session: Session = next(get_db_session())
     
     project = session.query(Project).filter(Project.id == project_id).first()
@@ -135,9 +158,15 @@ def update_project(
 
 @app.command("archive")
 def archive_project(
-    project_id: int = typer.Option(..., "--id", help="Project ID"),
+    project_id: int = typer.Option(..., "--id", help="ID del proyecto a archivar"),
 ) -> None:
-    """Archive a project."""
+    """Archivar un proyecto.
+    
+    Marca el proyecto como archivado. Los proyectos archivados no aparecen en la lista por defecto.
+    
+    Ejemplo:
+        seer project archive --id 1
+    """
     session: Session = next(get_db_session())
     
     project = session.query(Project).filter(Project.id == project_id).first()
@@ -154,10 +183,17 @@ def archive_project(
 
 @app.command("delete")
 def delete_project(
-    project_id: int = typer.Option(..., "--id", help="Project ID"),
-    yes: bool = typer.Option(False, "--yes", "-y", help="Skip confirmation"),
+    project_id: int = typer.Option(..., "--id", help="ID del proyecto a eliminar"),
+    yes: bool = typer.Option(False, "--yes", "-y", help="Saltar confirmación"),
 ) -> None:
-    """Delete a project permanently."""
+    """Eliminar un proyecto permanentemente.
+    
+    ⚠️  ADVERTENCIA: Esta acción es irreversible y eliminará todos los datos del proyecto.
+    
+    Ejemplo:
+        seer project delete --id 1
+        seer project delete --id 1 --yes  # Sin confirmación
+    """
     session: Session = next(get_db_session())
     
     project = session.query(Project).filter(Project.id == project_id).first()

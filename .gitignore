@@ -46,6 +46,8 @@ data/material_prueba/
 data/personal/
 data/test/
 Facebook/
+Material de Pruebas/
+Material de Prueba Seer - copia/
 
 # Large files and archives
 *.zip
@@ -53,11 +55,6 @@ Facebook/
 *.tar.gz
 *.rar
 *.7z
-
-# Export data files
-*.html
-*.json
-*.csv
 
 # OS
 .DS_Store

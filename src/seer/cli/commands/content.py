@@ -10,18 +10,26 @@ from sqlalchemy.orm import Session
 from seer.cli.common import get_db_session
 from seer.infrastructure.database.models import ContentItem, SourceAccount
 
-app = typer.Typer(help="Content management commands")
+app = typer.Typer(help="Gestión de contenido - Listar y ver posts, comentarios y otros contenidos")
 console = Console()
 
 
 @app.command("list")
 def list_content(
-    account_id: int = typer.Option(..., "--account", "-a", help="Account ID"),
-    content_type: Optional[str] = typer.Option(None, "--type", "-t", help="Filter by content type (post, comment, contact, login_activity, etc.)"),
-    plain: bool = typer.Option(False, "--plain", help="Plain text output"),
-    json_output: bool = typer.Option(False, "--json", help="JSON output"),
+    account_id: int = typer.Option(..., "--account", "-a", help="ID de la cuenta"),
+    content_type: Optional[str] = typer.Option(None, "--type", "-t", help="Filtrar por tipo de contenido (post, comment, contact, login_activity, etc.)"),
+    plain: bool = typer.Option(False, "--plain", help="Salida en texto plano"),
+    json_output: bool = typer.Option(False, "--json", help="Salida en formato JSON"),
 ) -> None:
-    """List content items for an account."""
+    """Listar items de contenido de una cuenta.
+    
+    Muestra todos los contenidos importados para una cuenta específica.
+    
+    Ejemplo:
+        seer content list --account 1
+        seer content list --account 1 --type post
+        seer content list --account 1 --json
+    """
     session: Session = next(get_db_session())
     
     # Verify account exists
@@ -78,11 +86,18 @@ def list_content(
 
 @app.command("show")
 def show_content(
-    content_id: int = typer.Option(..., "--id", help="Content ID"),
-    plain: bool = typer.Option(False, "--plain", help="Plain text output"),
-    json_output: bool = typer.Option(False, "--json", help="JSON output"),
+    content_id: int = typer.Option(..., "--id", help="ID del contenido"),
+    plain: bool = typer.Option(False, "--plain", help="Salida en texto plano"),
+    json_output: bool = typer.Option(False, "--json", help="Salida en formato JSON"),
 ) -> None:
-    """Show content item details."""
+    """Mostrar detalles de un item de contenido específico.
+    
+    Muestra información completa del contenido incluyendo texto, fecha y URL.
+    
+    Ejemplo:
+        seer content show --id 1
+        seer content show --id 1 --json
+    """
     session: Session = next(get_db_session())
     
     content = session.query(ContentItem).filter(ContentItem.id == content_id).first()

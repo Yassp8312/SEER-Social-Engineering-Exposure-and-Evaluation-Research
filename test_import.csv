@@ -1,0 +1,4 @@
+content_type,platform,platform_id,text,published_at,visibility,url
+post,instagram,test_csv_post_001,Preparándonos para el evento universitario,2026-07-15T10:30:00,public,https://instagram.com/p/test_csv_post_001
+post,instagram,test_csv_post_002,Investigando ingeniería social,2026-07-16T14:20:00,public,https://instagram.com/p/test_csv_post_002
+comment,instagram,test_csv_comment_001,Excelente análisis,2026-07-17T09:15:00,public,https://instagram.com/p/test_csv_post_001/comment

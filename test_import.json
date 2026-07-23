@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "test_post_001",
+      "text": "Preparándonos para el evento universitario",
+      "published_at": "2026-07-15T10:30:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/test_post_001"
+    },
+    {
+      "content_type": "post",
+      "platform": "instagram",
+      "platform_id": "test_post_002",
+      "text": "Investigando ingeniería social",
+      "published_at": "2026-07-16T14:20:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/test_post_002"
+    },
+    {
+      "content_type": "comment",
+      "platform": "instagram",
+      "platform_id": "test_comment_001",
+      "text": "Excelente análisis",
+      "published_at": "2026-07-17T09:15:00",
+      "visibility": "public",
+      "url": "https://instagram.com/p/test_post_001/comment"
+    }
+  ]
+}

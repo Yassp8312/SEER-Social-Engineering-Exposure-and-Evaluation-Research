@@ -15,15 +15,24 @@ from seer.infrastructure.database.models import (
     ContentItem,
 )
 
-app = typer.Typer(help="Profile management commands")
+app = typer.Typer(help="Gestión de perfiles - Construir y ver perfiles de análisis social")
 console = Console()
 
 
 @app.command("build")
 def build_profile(
-    account_id: int = typer.Option(..., "--account", "-a", help="Account ID"),
+    account_id: int = typer.Option(..., "--account", "-a", help="ID de la cuenta"),
 ) -> None:
-    """Build or update profile with manual data entry."""
+    """Construir o actualizar perfil con entrada manual de datos.
+    
+    En la Versión 1, los datos del perfil se agregan manualmente.
+    La extracción automática se agregará en la Versión 3.
+    
+    Categorías disponibles: identity, academic, work, relationships, interests, routines, digital_presence, trust_entities
+    
+    Ejemplo:
+        seer profile build --account 1
+    """
     session: Session = next(get_db_session())
     
     # Verify account exists
@@ -77,11 +86,19 @@ def build_profile(
 
 @app.command("show")
 def show_profile(
-    account_id: int = typer.Option(..., "--account", "-a", help="Account ID"),
-    plain: bool = typer.Option(False, "--plain", help="Plain text output"),
-    json_output: bool = typer.Option(False, "--json", help="JSON output"),
+    account_id: int = typer.Option(..., "--account", "-a", help="ID de la cuenta"),
+    plain: bool = typer.Option(False, "--plain", help="Salida en texto plano"),
+    json_output: bool = typer.Option(False, "--json", help="Salida en formato JSON"),
 ) -> None:
-    """Show profile for an account."""
+    """Mostrar perfil de una cuenta.
+    
+    Muestra todos los hechos del perfil agrupados por categoría.
+    Incluye estadísticas de contenido analizado.
+    
+    Ejemplo:
+        seer profile show --account 1
+        seer profile show --account 1 --json
+    """
     session: Session = next(get_db_session())
     
     # Verify account exists

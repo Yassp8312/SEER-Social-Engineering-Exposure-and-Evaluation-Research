@@ -16,21 +16,27 @@ from seer.infrastructure.database.models import (
     AuthorizationStatus,
 )
 
-app = typer.Typer(help="Account management commands")
+app = typer.Typer(help="Gestión de cuentas - Registrar, listar, actualizar y ver cuentas de redes sociales")
 console = Console()
 
 
 @app.command("add")
 def add_account(
-    project_id: int = typer.Option(..., "--project", "-p", help="Project ID"),
-    platform: str = typer.Option(..., "--platform", help="Platform (facebook, instagram, twitter, linkedin, other)"),
-    username: str = typer.Option(..., "--username", "-u", help="Username"),
-    display_name: Optional[str] = typer.Option(None, "--display-name", help="Display name"),
-    profile_url: Optional[str] = typer.Option(None, "--url", help="Profile URL"),
-    account_type: str = typer.Option("laboratory", "--type", "-t", help="Account type (laboratory, real_authorized, real_unauthorized)"),
-    authorized: bool = typer.Option(False, "--authorized", help="Mark as authorized"),
+    project_id: int = typer.Option(..., "--project", "-p", help="ID del proyecto donde se agregará la cuenta"),
+    platform: str = typer.Option(..., "--platform", help="Plataforma (facebook, instagram, twitter, linkedin, other)"),
+    username: str = typer.Option(..., "--username", "-u", help="Nombre de usuario en la plataforma"),
+    display_name: Optional[str] = typer.Option(None, "--display-name", help="Nombre para mostrar (opcional)"),
+    profile_url: Optional[str] = typer.Option(None, "--url", help="URL del perfil (opcional)"),
+    account_type: str = typer.Option("laboratory", "--type", "-t", help="Tipo de cuenta (laboratory, real_authorized, real_unauthorized)"),
+    authorized: bool = typer.Option(False, "--authorized", help="Marcar como autorizada"),
 ) -> None:
-    """Add a new account to a project."""
+    """Agregar una nueva cuenta de red social a un proyecto.
+    
+    Registra una cuenta para monitoreo e importación de datos.
+    
+    Ejemplo:
+        seer account add --project 1 --platform instagram --username seer_lab_alex --type laboratory --authorized
+    """
     session: Session = next(get_db_session())
     
     # Validate platform
@@ -95,9 +101,16 @@ def add_account(
 
 @app.command("list")
 def list_accounts(
-    project_id: Optional[int] = typer.Option(None, "--project", "-p", help="Filter by project ID"),
+    project_id: Optional[int] = typer.Option(None, "--project", "-p", help="Filtrar por ID de proyecto"),
 ) -> None:
-    """List all accounts."""
+    """Listar todas las cuentas registradas.
+    
+    Muestra una tabla con todas las cuentas (o filtradas por proyecto).
+    
+    Ejemplo:
+        seer account list
+        seer account list --project 1
+    """
     session: Session = next(get_db_session())
     
     query = session.query(SourceAccount)
@@ -135,9 +148,15 @@ def list_accounts(
 
 @app.command("show")
 def show_account(
-    account_id: int = typer.Option(..., "--id", help="Account ID"),
+    account_id: int = typer.Option(..., "--id", help="ID de la cuenta"),
 ) -> None:
-    """Show account details."""
+    """Mostrar detalles de una cuenta específica.
+    
+    Muestra información completa incluyendo contenido, media y hechos del perfil.
+    
+    Ejemplo:
+        seer account show --id 1
+    """
     session: Session = next(get_db_session())
     
     account = session.query(SourceAccount).filter(SourceAccount.id == account_id).first()
@@ -164,12 +183,18 @@ def show_account(
 
 @app.command("update")
 def update_account(
-    account_id: int = typer.Option(..., "--id", help="Account ID"),
-    display_name: Optional[str] = typer.Option(None, "--display-name", help="New display name"),
-    profile_url: Optional[str] = typer.Option(None, "--url", help="New profile URL"),
-    authorized: Optional[bool] = typer.Option(None, "--authorized", help="Authorization status"),
+    account_id: int = typer.Option(..., "--id", help="ID de la cuenta a actualizar"),
+    display_name: Optional[str] = typer.Option(None, "--display-name", help="Nuevo nombre para mostrar"),
+    profile_url: Optional[str] = typer.Option(None, "--url", help="Nueva URL del perfil"),
+    authorized: Optional[bool] = typer.Option(None, "--authorized", help="Estado de autorización (true/false)"),
 ) -> None:
-    """Update account details."""
+    """Actualizar detalles de una cuenta.
+    
+    Permite modificar el nombre, URL o estado de autorización.
+    
+    Ejemplo:
+        seer account update --id 1 --display-name "SEER Lab Alex" --authorized
+    """
     session: Session = next(get_db_session())
     
     account = session.query(SourceAccount).filter(SourceAccount.id == account_id).first()
